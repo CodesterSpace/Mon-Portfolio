@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Journal — Ibrahima Diallo</title>
+    <meta
+      name="description"
+      content="Notes, retours d'expérience et tutoriels sur le développement web par Ibrahima Diallo."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070a10" />
+    <meta name="author" content="Ibrahima Diallo" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ibrahima Diallo" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Journal — Ibrahima Diallo" />
+    <meta
+      property="og:description"
+      content="Notes, retours d'expérience et tutoriels sur le développement web."
+    />
+    <meta
+      property="og:image"
+      content="https://votre-site.netlify.app/assets/avatar.svg"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("theme");
+          root.dataset.theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+        } catch (error) {
+          root.dataset.theme = "dark";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/blog.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" data-initials aria-hidden="true">ID</span>
+          <span class="brand-name" data-site-name>Ibrahima Diallo</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+          <ul class="nav-links">
+            <li><a href="index.html#accueil">Accueil</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+            <li><a href="index.html#competences">Compétences</a></li>
+            <li><a href="index.html#projets">Projets</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Basculer entre le thème clair et sombre"
+          >
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 3a6.36 6.36 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="page-hero">
+        <div class="container">
+          <p class="kicker">Le journal</p>
+          <h1>Notes, retours d'expérience et tutoriels.</h1>
+          <p>
+            Ce que j'apprends en construisant des sites et des applications web.
+            Des articles courts, concrets, sans jargon inutile.
+          </p>
+          <p class="page-meta" id="posts-count">Chargement…</p>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="post-list" id="post-list" aria-busy="true">
+            <div class="post-row">
+              <div>
+                <div class="skeleton" style="min-height: 96px" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="post-row">
+              <div>
+                <div class="skeleton" style="min-height: 96px" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          © <span data-year>2026</span> <span data-site-name>Ibrahima Diallo</span> ·
+          Tous droits réservés.
+        </p>
+        <p class="footer-note">
+          Conçu avec HTML, CSS &amp; Firebase ·
+          <a href="index.html">Retour à l'accueil</a>
+        </p>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript">
+        Le journal se charge via JavaScript. Activez-le pour afficher les articles.
+      </p>
+    </noscript>
+  </body>
+</html>

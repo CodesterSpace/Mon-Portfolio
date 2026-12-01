@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page introuvable — Ibrahima Diallo</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070a10" />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("theme");
+          root.dataset.theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+        } catch (error) {
+          root.dataset.theme = "dark";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/index.html">
+          <span class="brand-mark" aria-hidden="true">ID</span>
+          <span class="brand-name">Ibrahima Diallo</span>
+        </a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Basculer entre le thème clair et sombre"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6.36 6.36 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <section class="not-found container">
+        <div>
+          <p class="not-found-code" aria-hidden="true">404</p>
+          <h1>Cette page s'est égarée.</h1>
+          <p>
+            Le lien est peut-être obsolète, ou la page a été déplacée. Pas de
+            panique : le reste du site est juste ici.
+          </p>
+          <a class="btn btn-primary" href="/index.html">Retour à l'accueil</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span data-year>2026</span> Ibrahima Diallo · Tous droits réservés.</p>
+        <p class="footer-note"><a href="/blog.html">Lire le journal</a></p>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initChrome } from "/js/ui.js";
+      initChrome();
+    </script>
+  </body>
+</html>

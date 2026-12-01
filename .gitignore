@@ -1,0 +1,24 @@
+# Dépendances
+node_modules/
+
+# Firebase / OpenCode
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+service-account*.json
+*-firebase-adminsdk-*.json
+
+# Netlify
+.netlify/
+
+# Variables d'environnement
+.env
+.env.*
+
+# Système & éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.local

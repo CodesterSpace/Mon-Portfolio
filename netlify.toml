@@ -1,0 +1,5 @@
+# Site statique : Netlify publie directement la racine du projet.
+# Aucune commande de build, aucun dossier généré.
+
+[build]
+  publish = "."

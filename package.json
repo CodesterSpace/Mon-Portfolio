@@ -1,0 +1,11 @@
+{
+  "name": "mon-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio dynamique léger : HTML, CSS, JavaScript et Firebase.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5173",
+    "seed": "node tools/seed.mjs"
+  }
+}

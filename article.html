@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Article — Ibrahima Diallo</title>
+    <meta
+      name="description"
+      content="Un article du journal d'Ibrahima Diallo, développeur web full-stack."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070a10" />
+    <meta name="author" content="Ibrahima Diallo" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Ibrahima Diallo" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Article — Ibrahima Diallo" />
+    <meta
+      property="og:description"
+      content="Un article du journal d'Ibrahima Diallo."
+    />
+    <meta
+      property="og:image"
+      content="https://votre-site.netlify.app/assets/avatar.svg"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("theme");
+          root.dataset.theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+        } catch (error) {
+          root.dataset.theme = "dark";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/article.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" data-initials aria-hidden="true">ID</span>
+          <span class="brand-name" data-site-name>Ibrahima Diallo</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+          <ul class="nav-links">
+            <li><a href="index.html#accueil">Accueil</a></li>
+            <li><a href="index.html#apropos">À propos</a></li>
+            <li><a href="index.html#competences">Compétences</a></li>
+            <li><a href="index.html#projets">Projets</a></li>
+            <li><a href="blog.html" aria-current="page">Blog</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Basculer entre le thème clair et sombre"
+          >
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 3a6.36 6.36 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <article class="article">
+        <a class="back-link" href="blog.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4" />
+            <path d="m11 5-7 7 7 7" />
+          </svg>
+          Tous les articles
+        </a>
+
+        <header class="article-header">
+          <p class="kicker">Journal</p>
+          <h1 id="article-title">Chargement…</h1>
+          <p class="article-meta" id="article-meta"></p>
+          <ul class="tag-list" id="article-tags"></ul>
+        </header>
+
+        <div class="prose article-body" id="article-body">
+          <p>Chargement de l'article…</p>
+        </div>
+
+        <aside class="article-author" id="article-author" hidden>
+          <img
+            class="author-avatar"
+            data-site-avatar
+            src="assets/avatar.svg"
+            alt=""
+            width="52"
+            height="52"
+            loading="lazy"
+          />
+          <div>
+            <strong data-site-name>Ibrahima Diallo</strong>
+            <p>
+              <span data-site-role>Développeur web full-stack</span> ·
+              <a data-site-email="text" href="mailto:hello@ibrahima.diallo.dev"
+                >hello@ibrahima.diallo.dev</a
+              >
+            </p>
+          </div>
+        </aside>
+
+        <section class="more-posts" id="more-posts" hidden>
+          <h2>À lire ensuite</h2>
+          <div class="posts-grid" id="more-posts-grid"></div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          © <span data-year>2026</span> <span data-site-name>Ibrahima Diallo</span> ·
+          Tous droits réservés.
+        </p>
+        <p class="footer-note">
+          Conçu avec HTML, CSS &amp; Firebase ·
+          <a href="index.html">Retour à l'accueil</a>
+        </p>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript">
+        Cet article se charge via JavaScript. Activez-le pour lire le contenu.
+      </p>
+    </noscript>
+  </body>
+</html>

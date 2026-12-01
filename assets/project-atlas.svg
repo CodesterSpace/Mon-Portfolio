@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Aperçu du projet Atlas, tableau de bord analytique">
+  <defs>
+    <linearGradient id="atlas-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="1" stop-color="#131f3a"/>
+    </linearGradient>
+    <linearGradient id="atlas-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="atlas-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="atlas-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#94a3b8" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#atlas-bg)"/>
+  <rect width="1200" height="750" fill="url(#atlas-grid)"/>
+  <circle cx="980" cy="120" r="300" fill="#818cf8" opacity="0.14"/>
+  <circle cx="140" cy="640" r="260" fill="#5eead4" opacity="0.1"/>
+
+  <rect x="90" y="96" width="1020" height="558" rx="26" fill="#0c1628" stroke="#94a3b8" stroke-opacity="0.2"/>
+  <rect x="90" y="96" width="1020" height="52" rx="26" fill="#101c31"/>
+  <rect x="90" y="130" width="1020" height="18" fill="#101c31"/>
+  <circle cx="128" cy="122" r="6" fill="#fb7185"/>
+  <circle cx="150" cy="122" r="6" fill="#fbbf24"/>
+  <circle cx="172" cy="122" r="6" fill="#34d399"/>
+  <rect x="820" y="112" width="250" height="20" rx="10" fill="#182642"/>
+
+  <rect x="122" y="180" width="196" height="442" rx="16" fill="#101c31" stroke="#94a3b8" stroke-opacity="0.12"/>
+  <rect x="146" y="204" width="112" height="12" rx="6" fill="#5eead4" opacity="0.85"/>
+  <rect x="146" y="244" width="148" height="9" rx="4.5" fill="#94a3b8" opacity="0.35"/>
+  <rect x="146" y="274" width="126" height="9" rx="4.5" fill="#94a3b8" opacity="0.35"/>
+  <rect x="146" y="304" width="136" height="9" rx="4.5" fill="#94a3b8" opacity="0.35"/>
+  <rect x="146" y="334" width="100" height="9" rx="4.5" fill="#94a3b8" opacity="0.35"/>
+  <rect x="134" y="374" width="172" height="44" rx="10" fill="#16233c"/>
+
+  <rect x="342" y="180" width="236" height="112" rx="16" fill="#101c31" stroke="#94a3b8" stroke-opacity="0.12"/>
+  <rect x="596" y="180" width="236" height="112" rx="16" fill="#101c31" stroke="#94a3b8" stroke-opacity="0.12"/>
+  <rect x="850" y="180" width="232" height="112" rx="16" fill="#101c31" stroke="#94a3b8" stroke-opacity="0.12"/>
+  <rect x="366" y="206" width="90" height="8" rx="4" fill="#94a3b8" opacity="0.4"/>
+  <rect x="620" y="206" width="90" height="8" rx="4" fill="#94a3b8" opacity="0.4"/>
+  <rect x="874" y="206" width="90" height="8" rx="4" fill="#94a3b8" opacity="0.4"/>
+  <text x="366" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#eef2ff">24,8k</text>
+  <text x="620" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#eef2ff">+18%</text>
+  <text x="874" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#eef2ff">3,2 s</text>
+
+  <rect x="342" y="316" width="740" height="306" rx="16" fill="#101c31" stroke="#94a3b8" stroke-opacity="0.12"/>
+  <g fill="#818cf8" opacity="0.75">
+    <rect x="386" y="500" width="34" height="80" rx="8"/>
+    <rect x="446" y="470" width="34" height="110" rx="8"/>
+    <rect x="506" y="520" width="34" height="60" rx="8"/>
+    <rect x="566" y="440" width="34" height="140" rx="8"/>
+    <rect x="626" y="480" width="34" height="100" rx="8"/>
+    <rect x="686" y="420" width="34" height="160" rx="8"/>
+    <rect x="746" y="460" width="34" height="120" rx="8"/>
+    <rect x="806" y="390" width="34" height="190" rx="8"/>
+    <rect x="866" y="430" width="34" height="150" rx="8"/>
+    <rect x="926" y="370" width="34" height="210" rx="8"/>
+    <rect x="986" y="410" width="34" height="170" rx="8"/>
+  </g>
+
+  <path d="M380 470 C 460 430, 520 480, 600 420 S 760 380, 840 410 S 960 350, 1040 370 L 1040 560 L 380 560 Z" fill="url(#atlas-area)"/>
+  <path d="M380 470 C 460 430, 520 480, 600 420 S 760 380, 840 410 S 960 350, 1040 370" fill="none" stroke="url(#atlas-line)" stroke-width="4" stroke-linecap="round"/>
+
+  <text x="122" y="676" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="6" fill="#5eead4" opacity="0.8">ATLAS · ANALYTICS</text>
+</svg>

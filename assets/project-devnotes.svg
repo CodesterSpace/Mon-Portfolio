@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Aperçu du projet DevNotes, éditeur de notes Markdown">
+  <defs>
+    <linearGradient id="dev-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c13"/>
+      <stop offset="1" stop-color="#0e1a28"/>
+    </linearGradient>
+    <linearGradient id="dev-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="dev-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#94a3b8" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#dev-bg)"/>
+  <rect width="1200" height="750" fill="url(#dev-grid)"/>
+  <circle cx="1030" cy="110" r="260" fill="#67e8f9" opacity="0.08"/>
+  <circle cx="170" cy="660" r="240" fill="#818cf8" opacity="0.1"/>
+
+  <rect x="90" y="90" width="1020" height="570" rx="22" fill="#0b131e" stroke="#94a3b8" stroke-opacity="0.2"/>
+  <rect x="90" y="90" width="1020" height="50" rx="22" fill="#0f1927"/>
+  <rect x="90" y="122" width="1020" height="18" fill="#0f1927"/>
+  <circle cx="124" cy="115" r="6" fill="#fb7185"/>
+  <circle cx="146" cy="115" r="6" fill="#fbbf24"/>
+  <circle cx="168" cy="115" r="6" fill="#34d399"/>
+  <rect x="500" y="105" width="200" height="20" rx="10" fill="#152132"/>
+  <text x="600" y="120" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">notes.md</text>
+
+  <rect x="90" y="140" width="238" height="520" fill="#0d1724"/>
+  <rect x="114" y="170" width="120" height="10" rx="5" fill="#67e8f9" opacity="0.8"/>
+  <g fill="#94a3b8" opacity="0.4">
+    <rect x="114" y="208" width="168" height="8" rx="4"/>
+    <rect x="114" y="240" width="138" height="8" rx="4"/>
+    <rect x="114" y="272" width="156" height="8" rx="4"/>
+    <rect x="114" y="304" width="112" height="8" rx="4"/>
+    <rect x="114" y="336" width="148" height="8" rx="4"/>
+  </g>
+  <rect x="102" y="380" width="214" height="40" rx="8" fill="#12202f"/>
+  <rect x="114" y="395" width="130" height="8" rx="4" fill="#67e8f9" opacity="0.7"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#94a3b8">
+    <text x="366" y="196">1</text>
+    <text x="366" y="236">2</text>
+    <text x="366" y="276">3</text>
+    <text x="366" y="316">4</text>
+    <text x="366" y="356">5</text>
+    <text x="366" y="396">6</text>
+    <text x="366" y="436">7</text>
+    <text x="366" y="476">8</text>
+    <text x="366" y="516">9</text>
+    <text x="366" y="556">10</text>
+  </g>
+  <g opacity="0.9">
+    <rect x="400" y="184" width="104" height="12" rx="6" fill="#818cf8"/>
+    <rect x="516" y="184" width="290" height="12" rx="6" fill="#e2e8f0" opacity="0.6"/>
+    <rect x="400" y="224" width="72" height="12" rx="6" fill="#67e8f9"/>
+    <rect x="484" y="224" width="392" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="264" width="180" height="12" rx="6" fill="#f7b58c" opacity="0.85"/>
+    <rect x="592" y="264" width="248" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="304" width="130" height="12" rx="6" fill="#67e8f9" opacity="0.8"/>
+    <rect x="542" y="304" width="330" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="344" width="240" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="384" width="320" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="424" width="86" height="12" rx="6" fill="#34d399" opacity="0.85"/>
+    <rect x="498" y="424" width="362" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="464" width="206" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="504" width="150" height="12" rx="6" fill="#818cf8" opacity="0.8"/>
+    <rect x="562" y="504" width="280" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+    <rect x="400" y="544" width="252" height="12" rx="6" fill="#94a3b8" opacity="0.35"/>
+  </g>
+  <rect x="396" y="540" width="2" height="20" fill="#67e8f9"/>
+
+  <text x="90" y="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="6" fill="url(#dev-accent)">DEVNOTES · PWA</text>
+</svg>
