@@ -200,7 +200,7 @@ Une fois déployé :
 - Domaine personnalisé : **Site configuration → Domain management → Add a domain**, puis suivez les indications DNS.
 - Pensez à remplacer `https://votre-site.netlify.app` dans les balises `og:image` des pages HTML par votre vraie URL.
 
-> Comme la racine entière est publiée, les fichiers `README.md`, `firestore.rules`, `firebase.txt` et `tools/` sont techniquement accessibles à leur URL, mais ne sont liés nulle part. Ce ne sont pas des secrets (la sécurité Firestore repose sur les règles, pas sur leur confidentialité). Si vous préférez les cacher, dites-le : on peut ajouter des règles de redirection.
+> Les fichiers internes (`README.md`, `firestore.rules`, `firebase.txt`, `firebase.json`, `.firebaserc`, `package.json`, `tools/`) sont publiés avec le site, mais `netlify.toml` les intercepte : leur URL renvoie la page 404. Les fichiers du site (`index.html`, `css/`, `js/`, `assets/`…) ne sont pas concernés.
 
 > Le déploiement Firebase Hosting n'est plus utilisé. Seule la commande `firebase deploy --only firestore:rules` reste nécessaire pour Firestore.
 
