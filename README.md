@@ -197,7 +197,9 @@ les liens par e-mail.
 Ouvrez `/portfolio-config/`, connectez-vous, puis gérez :
 
 - **Profil** : nom, rôle, accroche, coordonnées, réseaux, chiffres clés, bio ;
-- **Compétences** : nom, catégorie, niveau (0–100), ordre ;
+- **Compétences** : nom, catégorie, niveau (0–100), ordre, avec un bouton
+  « Ajouter » qui ouvre des cartes pour en créer plusieurs et un bouton +
+  pour ajouter une carte ; chaque carte peut être supprimée ;
 - **Projets** : description, image, technologies, liens, année, mise à la une ;
 - **Articles** : contenu Markdown, date, image de couverture, brouillon/publié ;
 - **Messages** : lecture et suppression des messages du formulaire.

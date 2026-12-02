@@ -24,6 +24,7 @@ import {
   getDocs,
   setDoc,
   updateDoc,
+  writeBatch,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {
   clamp,
@@ -81,8 +82,8 @@ function toast(message, kind = "success") {
 }
 
 function failure(error, fallback) {
-  console.error("[admin]", error);
   const message = String(error?.message || "");
+  console.error("[admin]", error);
   if (message.includes("permission") || message.includes("Permission")) {
     return "Permission refusée : vérifiez que les règles Firestore sont déployées.";
   }
@@ -449,7 +450,7 @@ const COLLECTIONS = {
   skills: {
     title: "Compétences",
     intro:
-      "Chaque document apparaît dans la section « Compétences » du site, trié par ordre.",
+      "Chaque compétence apparaît dans la section « Compétences » du site, triée par ordre. Le bouton « Ajouter » permet d'en créer plusieurs d'un coup.",
     noun: "compétence",
     empty: "Aucune compétence enregistrée.",
     titleOf: (item) => item.name || "Sans nom",
@@ -664,6 +665,13 @@ function openEditor(view, id) {
   if (!cfg) return;
 
   const item = id ? currentItems.find((entry) => entry.id === id) : null;
+
+  /* Les compétences se créent par cartes, pour en ajouter plusieurs d'un coup. */
+  if (!item && view === "skills") {
+    openSkillsCreator();
+    return;
+  }
+
   const values = item ? cfg.toForm(item) : { ...cfg.defaults };
 
   openForm({
@@ -678,6 +686,226 @@ function openEditor(view, id) {
       toast(item ? "Modifications enregistrées." : "Élément ajouté.");
     },
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Création de plusieurs compétences (cartes)                          */
+/* ------------------------------------------------------------------ */
+
+function skillCardElement() {
+  const card = document.createElement("div");
+  card.className = "skill-card";
+  card.dataset.skillCard = "";
+  card.setAttribute("role", "group");
+  card.innerHTML = `
+    <div class="skill-card-head">
+      <h3 class="skill-card-title" data-card-title></h3>
+      <button class="btn btn-danger btn-small" type="button" data-remove-card>
+        Supprimer
+      </button>
+    </div>
+    <div class="skill-card-fields">
+      <label class="field">
+        <span>Nom</span>
+        <input type="text" data-field="name" autocomplete="off" placeholder="React">
+      </label>
+      <label class="field">
+        <span>Catégorie</span>
+        <input type="text" data-field="category" autocomplete="off" placeholder="Frontend, Backend…">
+      </label>
+      <label class="field">
+        <span>Niveau</span>
+        <input type="number" data-field="level" min="0" max="100" step="1" value="80">
+      </label>
+      <label class="field">
+        <span>Ordre</span>
+        <input type="number" data-field="order" min="0" step="1" placeholder="Auto">
+      </label>
+    </div>`;
+  return card;
+}
+
+function refreshSkillCards(container) {
+  const cards = [...container.querySelectorAll("[data-skill-card]")];
+  cards.forEach((card, index) => {
+    card.setAttribute("aria-label", `Compétence ${index + 1}`);
+    const title = card.querySelector("[data-card-title]");
+    if (title) title.textContent = `Compétence ${index + 1}`;
+    const remove = card.querySelector("[data-remove-card]");
+    if (remove) {
+      remove.setAttribute(
+        "aria-label",
+        `Supprimer la compétence ${index + 1}`
+      );
+    }
+  });
+  return cards;
+}
+
+function collectSkillCards(container) {
+  const errors = [];
+  const items = [];
+  const seen = new Set(
+    currentItems.map((item) => String(item?.name || "").trim().toLowerCase())
+  );
+  const maxOrder = currentItems.reduce(
+    (max, item) => Math.max(max, number(item?.order, 0)),
+    0
+  );
+
+  refreshSkillCards(container).forEach((card, index) => {
+    const name = card.querySelector('[data-field="name"]').value.trim();
+    const category = card
+      .querySelector('[data-field="category"]')
+      .value.trim();
+    const levelRaw = card.querySelector('[data-field="level"]').value.trim();
+    const orderRaw = card.querySelector('[data-field="order"]').value.trim();
+
+    /* Une carte laissée entièrement vide est simplement ignorée. */
+    if (!name && !category && !orderRaw) return;
+
+    if (!name) {
+      errors.push(`Carte ${index + 1} : le nom est obligatoire.`);
+      return;
+    }
+
+    const key = name.toLowerCase();
+    if (seen.has(key)) {
+      errors.push(`Carte ${index + 1} : « ${name} » existe déjà.`);
+      return;
+    }
+    seen.add(key);
+
+    let level = 80;
+    if (levelRaw) {
+      const parsed = Number(levelRaw);
+      if (!Number.isFinite(parsed)) {
+        errors.push(`Carte ${index + 1} : niveau « ${levelRaw} » invalide.`);
+        return;
+      }
+      level = clamp(parsed, 0, 100);
+    }
+
+    let order = maxOrder + items.length + 1;
+    if (orderRaw) {
+      const parsed = Number(orderRaw);
+      if (!Number.isFinite(parsed)) {
+        errors.push(`Carte ${index + 1} : ordre « ${orderRaw} » invalide.`);
+        return;
+      }
+      order = parsed;
+    }
+
+    items.push({
+      name,
+      category: category || "Autres",
+      level,
+      order,
+    });
+  });
+
+  return { items, errors };
+}
+
+function openSkillsCreator() {
+  const form = document.createElement("form");
+  form.className = "dialog-form";
+  form.innerHTML = `
+    <p class="hint">
+      Une carte par compétence. Utilisez le bouton + pour en ajouter une autre.
+    </p>
+    <div class="skill-cards" data-skill-cards></div>
+    <button class="add-card" type="button" data-add-card>
+      <span aria-hidden="true">+</span> Ajouter une compétence
+    </button>
+    <p class="form-error" data-form-error role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="button" data-cancel>Annuler</button>
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+    </div>`;
+
+  const container = form.querySelector("[data-skill-cards]");
+
+  function addCard(focus = true) {
+    const card = skillCardElement();
+    container.append(card);
+    refreshSkillCards(container);
+    if (focus) card.querySelector('[data-field="name"]')?.focus();
+  }
+
+  addCard(false);
+
+  form
+    .querySelector("[data-add-card]")
+    .addEventListener("click", () => addCard(true));
+
+  form
+    .querySelector("[data-cancel]")
+    .addEventListener("click", () => els.dialog.close());
+
+  container.addEventListener("click", (event) => {
+    const remove = event.target.closest("[data-remove-card]");
+    if (!remove) return;
+    remove.closest("[data-skill-card]")?.remove();
+    refreshSkillCards(container);
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+    const errorBox = form.querySelector("[data-form-error]");
+    const { items, errors } = collectSkillCards(container);
+
+    if (errors.length) {
+      const visible = errors.slice(0, 6).join(" ");
+      const rest =
+        errors.length > 6
+          ? ` … et ${errors.length - 6} autre${errors.length > 7 ? "s" : ""}.`
+          : "";
+      errorBox.textContent = visible + rest;
+      return;
+    }
+
+    if (!items.length) {
+      errorBox.textContent = "Ajoutez au moins une compétence.";
+      return;
+    }
+
+    if (items.length > 450) {
+      errorBox.textContent = "Maximum 450 compétences à la fois.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Enregistrement…";
+    errorBox.textContent = "";
+
+    try {
+      const batch = writeBatch(db);
+      for (const item of items) {
+        batch.set(doc(collection(db, "skills")), item);
+      }
+      await batch.commit();
+
+      els.dialog.close();
+      toast(
+        `${items.length} compétence${items.length > 1 ? "s" : ""} ajoutée${
+          items.length > 1 ? "s" : ""
+        }.`
+      );
+      await openView("skills");
+    } catch (error) {
+      errorBox.textContent = failure(
+        error,
+        "Enregistrement impossible. Réessayez."
+      );
+      button.disabled = false;
+      button.textContent = "Enregistrer";
+    }
+  });
+
+  openDialog("Ajouter des compétences", form, { wide: true });
 }
 
 async function deleteEntry(view, id) {
@@ -815,9 +1043,10 @@ function fieldHtml(field) {
   </label>`;
 }
 
-function openDialog(title, content) {
+function openDialog(title, content, options = {}) {
   els.dialogTitle.textContent = title;
   els.dialogBody.replaceChildren(content);
+  els.dialog.classList.toggle("is-wide", Boolean(options.wide));
   els.dialog.showModal();
 }
 
