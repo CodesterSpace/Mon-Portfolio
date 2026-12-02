@@ -180,7 +180,7 @@ L'interface est dans `portfolio-config/` et sera accessible à l'adresse
 1. Console Firebase → **Authentication** → **Commencer**.
 2. Onglet **Sign-in method** → activer **E-mail / mot de passe**.
 3. Onglet **Users** → **Ajouter un utilisateur** :
-   - e-mail : `ibrahima.diallo1701@gmail.com` ;
+   - e-mail : `iboufreshboy@gmail.com` ;
    - mot de passe : celui de votre choix (6 caractères minimum).
 4. Recommandé : **Authentication → Settings → User actions** → décocher
    « Enable create (sign-up) » une fois le compte créé, pour empêcher toute

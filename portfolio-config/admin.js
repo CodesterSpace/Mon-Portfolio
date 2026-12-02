@@ -35,7 +35,10 @@ import {
 } from "../js/utils.js";
 
 /* Adresse autorisée. Doit être identique à celle de firestore.rules. */
-const ADMIN_EMAIL = "ibrahima.diallo1701@gmail.com";
+const ADMIN_EMAIL = "iboufreshboy@gmail.com";
+
+/* Adresse publique de contact proposée par défaut lors de la création du profil. */
+const CONTACT_EMAIL = "ibrahima.diallo1701@gmail.com";
 
 const auth = getAuth(app);
 
@@ -301,7 +304,7 @@ function emptyProfile() {
     tagline: "",
     availability: "",
     location: "",
-    email: ADMIN_EMAIL,
+    email: CONTACT_EMAIL,
     avatar: "assets/avatar.svg",
     resumeUrl: "",
     bio: "",
