@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administration — Ibrahima Diallo</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070a10" />
+    <meta name="description" content="Espace d'administration du portfolio." />
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="admin-brand" href="/index.html">
+        <span class="admin-mark" aria-hidden="true">ID</span>
+        <span>Administration</span>
+      </a>
+      <div class="admin-actions" id="session-actions" hidden>
+        <span class="admin-email" data-user-email></span>
+        <a class="btn btn-ghost" href="/index.html">Voir le site</a>
+        <button class="btn btn-ghost" type="button" id="logout-button">
+          Déconnexion
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <p class="loading" id="loading">Chargement…</p>
+
+      <section class="login" id="login-view" hidden>
+        <h1>Connexion</h1>
+        <p class="muted">
+          Cet espace permet de modifier le contenu du portfolio.
+        </p>
+        <form class="login-form" id="login-form">
+          <label class="field">
+            <span>E-mail</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label class="field">
+            <span>Mot de passe</span>
+            <input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            />
+          </label>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Se connecter</button>
+        </form>
+      </section>
+
+      <section id="app-view" hidden>
+        <nav class="tabs" id="tabs" aria-label="Sections de l'administration">
+          <button type="button" data-view="profile" class="tab is-active">
+            Profil
+          </button>
+          <button type="button" data-view="skills" class="tab">
+            Compétences
+          </button>
+          <button type="button" data-view="projects" class="tab">Projets</button>
+          <button type="button" data-view="posts" class="tab">Articles</button>
+          <button type="button" data-view="messages" class="tab">
+            Messages
+            <span class="tab-count" id="messages-count" hidden></span>
+          </button>
+        </nav>
+
+        <div class="panel" id="panel"></div>
+      </section>
+    </main>
+
+    <dialog class="dialog" id="dialog">
+      <div class="dialog-card">
+        <div class="dialog-head">
+          <h2 id="dialog-title"></h2>
+          <button
+            class="icon-button"
+            type="button"
+            id="dialog-close"
+            aria-label="Fermer"
+          >
+            ×
+          </button>
+        </div>
+        <div class="dialog-body" id="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

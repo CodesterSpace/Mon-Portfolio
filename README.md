@@ -32,9 +32,13 @@ Mon Portfolio/
 │   ├── views.js             # cartes projets / articles
 │   └── utils.js             # helpers (dates, échappement, slugs…)
 ├── assets/                  # avatar, favicon, aperçus de projets (SVG locaux)
+├── portfolio-config/         # espace d'administration privé
+│   ├── index.html            # connexion Firebase Auth
+│   ├── admin.css
+│   └── admin.js              # profil, compétences, projets, articles, messages
 ├── netlify.toml             # publication directe de la racine, sans build
 ├── firebase.json            # configuration Firestore (règles)
-├── firestore.rules          # sécurité (lecture publique, contact en écriture seule)
+├── firestore.rules          # sécurité (lecture publique, écriture administrateur)
 ├── .firebaserc              # projet Firebase par défaut
 ├── package.json             # scripts dev / seed
 └── tools/seed.mjs           # import optionnel du contenu de démo dans Firestore
@@ -154,16 +158,55 @@ firebase use mon-portfolio-6add3
 firebase deploy --only firestore:rules
 ```
 
+Sans ligne de commande : ouvrez **Console Firebase → Firestore Database →
+Règles**, collez le contenu de `firestore.rules`, puis cliquez sur **Publier**.
+
 Les règles appliquent :
 
-- lecture publique du contenu (`site`, `skills`, `projects`, `posts`) ;
-- écriture interdite depuis le navigateur ;
+- lecture publique du contenu (`site`, `skills`, `projects`, `posts` publiés) ;
+- écriture réservée au compte administrateur connecté (`portfolio-config/`) ;
+- brouillons d'articles privés (seul l'admin peut les lire) ;
 - création de messages autorisée avec validation stricte (champs, longueurs, e-mail, horodatage serveur) ;
+- lecture et suppression des messages réservées à l'administrateur ;
 - tout le reste fermé.
 
-> Les articles non publiés restent lisibles via l'API Firestore (le filtre `published` est côté client). Pour un vrai brouillon privé, placez-le dans une collection séparée protégée par authentification.
+## 5. Espace d'administration
 
-## 5. Déployer le site sur Netlify
+L'interface est dans `portfolio-config/` et sera accessible à l'adresse
+`https://codesterspace.netlify.app/portfolio-config/`.
+
+### A. Activer la connexion
+
+1. Console Firebase → **Authentication** → **Commencer**.
+2. Onglet **Sign-in method** → activer **E-mail / mot de passe**.
+3. Onglet **Users** → **Ajouter un utilisateur** :
+   - e-mail : `ibrahima.diallo1701@gmail.com` ;
+   - mot de passe : celui de votre choix (6 caractères minimum).
+4. Recommandé : **Authentication → Settings → User actions** → décocher
+   « Enable create (sign-up) » une fois le compte créé, pour empêcher toute
+   inscription publique.
+
+### B. Autoriser le domaine
+
+Dans **Authentication → Settings → Authorized domains**, ajoutez
+`codesterspace.netlify.app` si vous utilisez plus tard la connexion Google ou
+les liens par e-mail.
+
+### C. Utiliser l'administration
+
+Ouvrez `/portfolio-config/`, connectez-vous, puis gérez :
+
+- **Profil** : nom, rôle, accroche, coordonnées, réseaux, chiffres clés, bio ;
+- **Compétences** : nom, catégorie, niveau (0–100), ordre ;
+- **Projets** : description, image, technologies, liens, année, mise à la une ;
+- **Articles** : contenu Markdown, date, image de couverture, brouillon/publié ;
+- **Messages** : lecture et suppression des messages du formulaire.
+
+Les modifications sont immédiatement visibles sur le site après rechargement.
+L'adresse autorisée est définie à deux endroits, à garder synchronisés :
+`portfolio-config/admin.js` (`ADMIN_EMAIL`) et `firestore.rules` (`isAdmin()`).
+
+## 6. Déployer le site sur Netlify
 
 Le site est purement statique : Netlify publie directement la racine du projet, sans commande de build. Le fichier `netlify.toml` ne contient que `publish = "."`.
 
@@ -206,7 +249,7 @@ Une fois déployé :
 
 > Si vous avez restreint la clé API Firebase par référent HTTP, ajoutez votre domaine Netlify (et `*.netlify.app/*` pour les aperçus de déploiement) dans **Google Cloud Console → APIs & Services → Credentials**. Par défaut, la clé n'est pas restreinte et rien n'est à faire.
 
-## 6. Personnaliser
+## 7. Personnaliser
 
 | Quoi                        | Où                                                        |
 | --------------------------- | --------------------------------------------------------- |
@@ -223,7 +266,7 @@ Pour changer de projet Firebase, remplacez la configuration dans `js/firebase-in
 
 Pensez aussi à mettre à jour les URL `og:image` (actuellement `https://codesterspace.netlify.app/assets/avatar.svg`) et les noms présents dans les balises `<head>`, qui servent aux robots et aux partages.
 
-## 7. Syntaxe Markdown des articles
+## 8. Syntaxe Markdown des articles
 
 ```markdown
 ## Titre de section

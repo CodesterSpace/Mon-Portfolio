@@ -10,6 +10,8 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
+  where,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import { db } from "./firebase-init.js";
@@ -73,9 +75,11 @@ export async function loadSite() {
 /* Collections génériques                                              */
 /* ------------------------------------------------------------------ */
 
-async function fetchCollection(name) {
+async function fetchCollection(name, ...constraints) {
   try {
-    const snapshot = await withTimeout(getDocs(collection(db, name)));
+    const snapshot = await withTimeout(
+      getDocs(query(collection(db, name), ...constraints))
+    );
     return snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
   } catch (error) {
     warn(error);
@@ -158,7 +162,8 @@ function normalizePost(raw) {
 }
 
 export async function loadPosts() {
-  const raw = await fetchCollection("posts");
+  /* Les brouillons ne sont pas lisibles publiquement (voir firestore.rules). */
+  const raw = await fetchCollection("posts", where("published", "==", true));
   const posts = (raw || [])
     .filter((post) => post?.title)
     .map(normalizePost)

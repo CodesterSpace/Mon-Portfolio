@@ -4,36 +4,50 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /*
+     * Seul ce compte peut modifier le contenu et lire les messages.
+     * La même adresse est utilisée dans portfolio-config/admin.js.
+     * Pour changer d'administrateur : modifier ici ET dans admin.js,
+     * puis redéployer les règles.
+     */
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ibrahima.diallo1701@gmail.com';
+    }
+
+    /*
      * Contenu public en lecture seule.
-     * Les écritures se font depuis la console Firebase (ou l'Admin SDK),
-     * jamais depuis le navigateur.
+     * Les écritures passent par l'espace d'administration.
      */
     match /site/{document=**} {
       allow read: if true;
-      allow write: if false;
+      allow write: if isAdmin();
     }
 
     match /skills/{document} {
       allow read: if true;
-      allow write: if false;
+      allow write: if isAdmin();
     }
 
     match /projects/{document} {
       allow read: if true;
-      allow write: if false;
+      allow write: if isAdmin();
     }
 
+    /*
+     * Les articles publiés sont publics ; les brouillons restent privés.
+     * Le site filtre avec where('published', '==', true), l'admin lit tout.
+     */
     match /posts/{document} {
-      allow read: if true;
-      allow write: if false;
+      allow get, list: if isAdmin() || resource.data.published == true;
+      allow write: if isAdmin();
     }
 
     /*
      * Messages du formulaire de contact : création publique, validation
-     * stricte des champs, aucune lecture ni modification depuis le client.
+     * stricte des champs. Lecture et suppression réservées à l'admin.
      */
     match /messages/{document} {
-      allow read: if false;
+      allow read, delete: if isAdmin();
 
       allow create: if request.resource.data.keys().hasOnly(
           ['name', 'email', 'subject', 'message', 'createdAt']
@@ -52,7 +66,7 @@ service cloud.firestore {
         && request.resource.data.message.size() <= 5000
         && request.resource.data.createdAt == request.time;
 
-      allow update, delete: if false;
+      allow update: if false;
     }
 
     /* Tout le reste est fermé par défaut. */
