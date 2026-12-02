@@ -74,7 +74,7 @@ Tant que Firestore est vide, le site affiche automatiquement le contenu de `js/c
 | `tagline`      | string | Phrase d'accroche du hero                                      |
 | `availability` | string | `Disponible pour de nouvelles missions`                        |
 | `location`     | string | `Lyon, France`                                                 |
-| `email`        | string | `hello@ibrahima.diallo.dev`                                         |
+| `email`        | string | `ibrahima.diallo1701@gmail.com`                                     |
 | `avatar`       | string | `assets/avatar.svg` ou une URL https                          |
 | `resumeUrl`    | string | URL du CV (laisser vide pour masquer le bouton)                |
 | `bio`          | string | Plusieurs paragraphes séparés par une ligne vide               |
@@ -198,7 +198,7 @@ Une fois déployé :
 - Les pages restent accessibles via `blog.html` ou `/blog` ; les liens internes utilisent volontairement `.html` pour fonctionner aussi en local.
 - Firestore reste hébergé par Firebase : Netlify ne sert que les fichiers HTML/CSS/JS/SVG.
 - Domaine personnalisé : **Site configuration → Domain management → Add a domain**, puis suivez les indications DNS.
-- Pensez à remplacer `https://votre-site.netlify.app` dans les balises `og:image` des pages HTML par votre vraie URL.
+- Les balises `og:image` utilisent déjà `https://codesterspace.netlify.app/assets/avatar.svg`.
 
 > Les fichiers internes (`README.md`, `firestore.rules`, `firebase.txt`, `firebase.json`, `.firebaserc`, `package.json`, `tools/`) sont publiés avec le site, mais `netlify.toml` les intercepte : leur URL renvoie la page 404. Les fichiers du site (`index.html`, `css/`, `js/`, `assets/`…) ne sont pas concernés.
 
@@ -221,7 +221,7 @@ Une fois déployé :
 
 Pour changer de projet Firebase, remplacez la configuration dans `js/firebase-init.js` et mettez à jour `.firebaserc`. La configuration Web n'est pas un secret : la sécurité repose sur les règles Firestore.
 
-Pensez aussi à mettre à jour les URL `og:image` (actuellement `https://votre-site.netlify.app/assets/avatar.svg`) et les noms présents dans les balises `<head>`, qui servent aux robots et aux partages.
+Pensez aussi à mettre à jour les URL `og:image` (actuellement `https://codesterspace.netlify.app/assets/avatar.svg`) et les noms présents dans les balises `<head>`, qui servent aux robots et aux partages.
 
 ## 7. Syntaxe Markdown des articles
 
